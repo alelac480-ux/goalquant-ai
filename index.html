@@ -22,24 +22,24 @@
   </header>
 
   <main class="container">
-    <!-- GENERATORE SINGOLA O MULTIPLA A QUOTA TARGET -->
+    <!-- GENERATORE SINGOLA O MULTIPLA A QUOTA ESATTA -->
     <section class="generator-card">
       <div class="generator-header">
-        <h2>Generatore Singola o Multipla a Quota Target</h2>
-        <p>Scegli la quota finale, il numero di partite (da 1 singola fino a 8) e i mercati: l'algoritmo trova l'opzione con la <strong>massima probabilità matematica</strong>.</p>
+        <h2>Generatore Singola o Multipla a Quota Esatta</h2>
+        <p>Inserisci la quota al centesimo (es. <code>1.40</code> o <code>1.45</code>) e il numero di eventi: l'algoritmo estrae la <strong>Top 3 delle combinazioni a quota esatta</strong> ordinate per probabilità AI.</p>
       </div>
 
       <form id="acca-form" class="generator-controls">
         <div class="input-group">
-          <label for="target-odds">Quota Target</label>
-          <input type="number" id="target-odds" step="0.1" min="1.15" max="200" value="2.0" required />
+          <label for="target-odds">Quota Target Esatta</label>
+          <input type="number" id="target-odds" step="0.01" min="1.05" max="500" value="1.45" required />
         </div>
 
         <div class="input-group">
           <label for="num-matches">Numero Partite</label>
           <select id="num-matches">
-            <option value="1">1 Partita (Singola)</option>
-            <option value="2" selected>2 Partite (Raddoppio)</option>
+            <option value="1" selected>1 Partita (Singola)</option>
+            <option value="2">2 Partite (Raddoppio)</option>
             <option value="3">3 Partite</option>
             <option value="4">4 Partite</option>
             <option value="5">5 Partite</option>
@@ -59,7 +59,7 @@
           </select>
         </div>
 
-        <button type="submit" class="btn-primary">Genera Giocata AI</button>
+        <button type="submit" class="btn-primary">Trova Top 3 AI</button>
       </form>
 
       <div id="acca-result" class="acca-result hidden"></div>
