@@ -18,7 +18,7 @@ async function loadPredictions() {
       <div style="grid-column: 1/-1; text-align: center; padding: 40px; background: var(--bg-card); border-radius: 14px; border: 1px solid var(--border);">
         <h3 style="margin-bottom: 8px;">Generazione palinsesto in corso</h3>
         <p style="color: var(--text-secondary); font-size: 0.9rem;">
-          Attendi che l'Action su GitHub completi l'esecuzione (circa 30 secondi), poi ricarica la pagina.
+          Attendi che l'Action su GitHub completi l'esecuzione, poi ricarica la pagina.
         </p>
       </div>`;
   }
@@ -144,7 +144,14 @@ function renderMatches() {
   }).join("");
 }
 
-function generateOptimalAccumulator(targetOdds, k, marketFilter) {
+/**
+ * TOP 3 COMBINAZIONI A TOLLERANZA ZERO (QUOTA ESATTA AL CENTESIMO)
+ * 1. Filtra prima di tutto le combinazioni la cui quota arrotondata al centesimo
+ *    coincide esattamente con targetOdds (diff <= 0.005) e le ordina per probabilità AI decrescente.
+ * 2. Se nel palinsesto esistono meno di 3 combinazioni esatte al centesimo,
+ *    completa la Top 3 con le quote matematicamente più vicine.
+ */
+function generateTop3Accumulators(targetOdds, k, marketFilter) {
   const pool = getFilteredMatches().map(m => {
     let valid = m.outcomes;
     if (marketFilter === "1x2") valid = m.outcomes.filter(o => o.cat === "1x2");
@@ -156,60 +163,81 @@ function generateOptimalAccumulator(targetOdds, k, marketFilter) {
     return { match: m, outcomes: valid };
   }).filter(item => item.outcomes.length > 0);
 
-  if (pool.length < k) return null;
+  if (pool.length < k) return [];
 
-  // Gestione dedicata e istantanea per la Singola (k === 1)
+  const targetCents = Math.round(targetOdds * 100);
+
+  // Caso Singola (k === 1): scansione completa di tutte le partite filtrate
   if (k === 1) {
-    let bestSingle = null;
-    let bestSingleScore = -Infinity;
-    const minT = targetOdds * 0.78;
-    const maxT = targetOdds * 1.25;
-
+    const candidates = [];
     for (const item of pool) {
       for (const out of item.outcomes) {
-        if (out.odd >= minT && out.odd <= maxT) {
-          const penalty = Math.abs(out.odd - targetOdds) / targetOdds;
-          const score = (out.prob / 100) * (1 - penalty * 0.45);
-          if (score > bestSingleScore) {
-            bestSingleScore = score;
-            bestSingle = {
-              picks: [{ match: item.match, outcome: out }],
-              totalOdd: out.odd,
-              totalProb: out.prob / 100
-            };
-          }
-        }
+        const oddCents = Math.round(out.odd * 100);
+        const diffCents = Math.abs(oddCents - targetCents);
+        candidates.push({
+          picks: [{ match: item.match, outcome: out }],
+          totalOdd: out.odd,
+          totalProb: out.prob / 100,
+          diffCents,
+          isExact: diffCents === 0
+        });
       }
     }
-    return bestSingle;
+
+    candidates.sort((a, b) => {
+      if (a.isExact && !b.isExact) return -1;
+      if (!a.isExact && b.isExact) return 1;
+      if (a.isExact && b.isExact) return b.totalProb - a.totalProb;
+      if (a.diffCents !== b.diffCents) return a.diffCents - b.diffCents;
+      return b.totalProb - a.totalProb;
+    });
+
+    return candidates.slice(0, 3);
   }
 
+  // Caso Multipla (k >= 2): ricerca combinatoria mirata intorno alla quota esatta
   pool.sort((a, b) => b.outcomes[0].prob - a.outcomes[0].prob);
-  const topPool = pool.slice(0, 26);
+  const topPool = pool.slice(0, 24);
 
-  let bestCombo = null;
-  let bestScore = -Infinity;
-  const minTarget = targetOdds * 0.80;
-  const maxTarget = targetOdds * 1.20;
+  const exactMatches = [];
+  const nearMatches = [];
+  const maxSearchOdd = targetOdds * 1.06;
+  const minSearchOdd = targetOdds * 0.94;
+  let explored = 0;
+  const MAX_EXPLORE = 180000;
 
   function backtrack(idx, combo, odd, prob) {
+    if (explored > MAX_EXPLORE) return;
     if (combo.length === k) {
-      if (odd >= minTarget && odd <= maxTarget) {
-        const penalty = Math.abs(odd - targetOdds) / targetOdds;
-        const score = prob * (1 - penalty * 0.35);
-        if (score > bestScore) {
-          bestScore = score;
-          bestCombo = { picks: [...combo], totalOdd: odd, totalProb: prob };
-        }
+      explored++;
+      const oddCents = Math.round(odd * 100);
+      const diffCents = Math.abs(oddCents - targetCents);
+      if (diffCents === 0) {
+        exactMatches.push({
+          picks: [...combo],
+          totalOdd: odd,
+          totalProb: prob,
+          diffCents: 0,
+          isExact: true
+        });
+      } else if (odd >= minSearchOdd && odd <= maxSearchOdd) {
+        nearMatches.push({
+          picks: [...combo],
+          totalOdd: odd,
+          totalProb: prob,
+          diffCents,
+          isExact: false
+        });
       }
       return;
     }
-    if (odd > maxTarget) return;
+
+    if (odd > maxSearchOdd) return;
 
     for (let i = idx; i <= topPool.length - (k - combo.length); i++) {
       for (const out of topPool[i].outcomes) {
         const nextOdd = odd * out.odd;
-        if (nextOdd > maxTarget) continue;
+        if (nextOdd > maxSearchOdd) continue;
         combo.push({ match: topPool[i].match, outcome: out });
         backtrack(i + 1, combo, nextOdd, prob * (out.prob / 100));
         combo.pop();
@@ -218,7 +246,37 @@ function generateOptimalAccumulator(targetOdds, k, marketFilter) {
   }
 
   backtrack(0, [], 1.0, 1.0);
-  return bestCombo;
+
+  // Ordina gli esatti per probabilità decrescente (evitando duplicati identici)
+  exactMatches.sort((a, b) => b.totalProb - a.totalProb);
+  const results = [];
+  const usedSignatures = new Set();
+
+  for (const cand of exactMatches) {
+    const sig = cand.picks.map(p => `${p.match.id}:${p.outcome.market}`).join("|");
+    if (!usedSignatures.has(sig)) {
+      usedSignatures.add(sig);
+      results.push(cand);
+      if (results.length === 3) return results;
+    }
+  }
+
+  // Se meno di 3 esatti al centesimo, completa con i più vicini in assoluto
+  nearMatches.sort((a, b) => {
+    if (a.diffCents !== b.diffCents) return a.diffCents - b.diffCents;
+    return b.totalProb - a.totalProb;
+  });
+
+  for (const cand of nearMatches) {
+    const sig = cand.picks.map(p => `${p.match.id}:${p.outcome.market}`).join("|");
+    if (!usedSignatures.has(sig)) {
+      usedSignatures.add(sig);
+      results.push(cand);
+      if (results.length === 3) break;
+    }
+  }
+
+  return results;
 }
 
 document.getElementById("acca-form").addEventListener("submit", (e) => {
@@ -228,40 +286,58 @@ document.getElementById("acca-form").addEventListener("submit", (e) => {
   const marketFilter = document.getElementById("market-filter").value;
   const box = document.getElementById("acca-result");
 
-  const combo = generateOptimalAccumulator(targetOdds, k, marketFilter);
+  const top3 = generateTop3Accumulators(targetOdds, k, marketFilter);
   box.classList.remove("hidden");
 
-  if (!combo) {
-    box.innerHTML = `<p style="color: var(--amber);">Nessuna combinazione trovata vicino a quota <strong>${targetOdds.toFixed(2)}</strong> con <strong>${k}</strong> ${k === 1 ? 'partita' : 'partite'}. Prova a variare leggermente la quota o i mercati.</p>`;
+  if (!top3 || top3.length === 0) {
+    box.innerHTML = `<p style="color: var(--amber);">Nessuna combinazione disponibile per quota <strong>${targetOdds.toFixed(2)}</strong> con <strong>${k}</strong> ${k === 1 ? 'partita' : 'partite'} nei filtri attuali.</p>`;
     return;
   }
 
-  const labelTitle = k === 1 ? "Singola Ottimale AI (1 Evento)" : `Multipla Ottimale AI (${k} Eventi)`;
+  const rankLabels = ["#1 Migliore Scelta", "#2 Alternativa", "#3 Alternativa"];
 
   box.innerHTML = `
-    <div class="acca-summary">
-      <div>
-        <strong>${labelTitle}</strong>
-        <p style="font-size: 0.82rem; color: var(--text-secondary);">Selezionata con la massima probabilità matematica per il target scelto</p>
-      </div>
-      <div class="acca-metrics">
-        <div class="metric"><span>Quota Totale</span><strong>${combo.totalOdd.toFixed(2)}</strong></div>
-        <div class="metric"><span>Probabilità AI</span><strong>${(combo.totalProb * 100).toFixed(1)}%</strong></div>
-      </div>
-    </div>
-    <div class="acca-list">
-      ${combo.picks.map(p => `
-        <div class="acca-item">
-          <div class="acca-item-info">
-            <strong>${p.match.home} vs ${p.match.away}</strong>
-            <span>${p.match.league} • ${p.match.date} (${p.match.time})</span>
+    <div class="top3-grid">
+      ${top3.map((combo, index) => {
+        const badgeHtml = combo.isExact
+          ? `<span class="match-status-badge exact">QUOTA ESATTA (${combo.totalOdd.toFixed(2)})</span>`
+          : `<span class="match-status-badge near">PIÙ VICINA (@${combo.totalOdd.toFixed(2)})</span>`;
+
+        return `
+          <div class="alt-card ${index === 0 ? 'rank-1' : ''}">
+            <div class="alt-header">
+              <span class="rank-badge">${rankLabels[index]}</span>
+              ${badgeHtml}
+            </div>
+
+            <div class="alt-metrics">
+              <div class="metric">
+                <span>Quota Finale</span>
+                <strong class="odd-val">${combo.totalOdd.toFixed(2)}</strong>
+              </div>
+              <div class="metric">
+                <span>Probabilità AI</span>
+                <strong>${(combo.totalProb * 100).toFixed(1)}%</strong>
+              </div>
+            </div>
+
+            <div class="acca-list">
+              ${combo.picks.map(p => `
+                <div class="acca-item">
+                  <div class="acca-item-info">
+                    <strong>${p.match.home} vs ${p.match.away}</strong>
+                    <span>${p.match.league} • ${p.match.date} (${p.match.time})</span>
+                  </div>
+                  <div class="acca-item-badge">
+                    <span class="pick-pill">${p.outcome.label} (${p.outcome.prob}%)</span>
+                    <span class="odd-box">@${p.outcome.odd.toFixed(2)}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
           </div>
-          <div class="acca-item-badge">
-            <span class="pick-pill">${p.outcome.label} (${p.outcome.prob}%)</span>
-            <span class="odd-box">@${p.outcome.odd.toFixed(2)}</span>
-          </div>
-        </div>
-      `).join("")}
+        `;
+      }).join("")}
     </div>
   `;
 });
