@@ -1,27 +1,33 @@
 let allMatches = [];
 let selectedLeague = "ALL";
 let selectedDateFilter = "ALL";
+let searchQuery = "";
 
-// Carica i pronostici generati da GitHub Actions
 async function loadPredictions() {
   try {
     const res = await fetch("data/predictions.json?t=" + Date.now());
+    if (!res.ok) throw new Error("JSON non ancora generato");
     const data = await res.json();
     allMatches = data.matches || [];
-    document.getElementById("last-updated").textContent = `Aggiornato: ${data.updated_at}`;
+    document.getElementById("last-updated").textContent =
+      `Aggiornato: ${data.updated_at} (${allMatches.length} match)`;
     renderMatches();
   } catch (err) {
-    document.getElementById("last-updated").textContent = "In attesa del primo run AI";
+    document.getElementById("last-updated").textContent = "In attesa prima sincronizzazione...";
     document.getElementById("matches-grid").innerHTML = `
-      <p style="color: var(--text-secondary); grid-column: 1/-1; text-align: center; padding: 40px;">
-        Nessun dato trovato in <code>data/predictions.json</code>. Avvia la GitHub Action per generare i pronostici!
-      </p>`;
+      <div style="grid-column: 1/-1; text-align: center; padding: 40px; background: var(--bg-card); border-radius: 14px; border: 1px solid var(--border);">
+        <h3 style="margin-bottom: 8px;">Generazione palinsesto in corso</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          Se hai appena caricato i file su GitHub, vai nella scheda <strong>Actions</strong> e attendi 30 secondi che la spunta diventi verde, poi ricarica questa pagina.
+        </p>
+      </div>`;
   }
 }
 
 function getFilteredMatches() {
-  const todayStr = new Date().toISOString().split("T")[0];
-  const tomorrow = new Date();
+  const now = new Date();
+  const todayStr = now.toISOString().split("T")[0];
+  const tomorrow = new Date(now);
   tomorrow.setDate(tomorrow.getDate() + 1);
   const tomorrowStr = tomorrow.toISOString().split("T")[0];
 
@@ -30,7 +36,10 @@ function getFilteredMatches() {
     let dateOk = true;
     if (selectedDateFilter === "TODAY") dateOk = m.date === todayStr;
     if (selectedDateFilter === "TOMORROW") dateOk = m.date === tomorrowStr;
-    return leagueOk && dateOk;
+    const searchOk = !searchQuery ||
+      m.home.toLowerCase().includes(searchQuery) ||
+      m.away.toLowerCase().includes(searchQuery);
+    return leagueOk && dateOk && searchOk;
   });
 }
 
@@ -39,7 +48,7 @@ function renderMatches() {
   const matches = getFilteredMatches();
 
   if (matches.length === 0) {
-    grid.innerHTML = `<p style="color: var(--text-secondary); grid-column: 1/-1;">Nessuna partita in programma per i filtri selezionati.</p>`;
+    grid.innerHTML = `<p style="color: var(--text-secondary); grid-column: 1/-1; text-align: center; padding: 30px;">Nessuna partita trovata per i filtri selezionati.</p>`;
     return;
   }
 
@@ -47,25 +56,47 @@ function renderMatches() {
     const o1 = m.outcomes.find(o => o.market === "1");
     const ox = m.outcomes.find(o => o.market === "X");
     const o2 = m.outcomes.find(o => o.market === "2");
+    const isUcl = m.league.includes("Champions") || m.league.includes("Europa");
+
+    const scorersHtml = (m.scorers && m.scorers.length > 0)
+      ? `<div class="scorers-box">
+          <div class="scorers-title">Probabili Marcatori</div>
+          <div class="scorer-list">
+            ${m.scorers.map(s => `
+              <div class="scorer-row">
+                <span>${s.player} <small style="color:var(--text-secondary)">(${s.team})</small></span>
+                <strong>${s.prob}% (@${s.odd.toFixed(2)})</strong>
+              </div>
+            `).join("")}
+          </div>
+        </div>`
+      : "";
 
     return `
       <article class="match-card">
         <div class="match-meta">
-          <span class="league-tag">${m.league}</span>
+          <span class="league-tag ${isUcl ? 'ucl' : ''}">${m.league}</span>
           <span>${m.date} • ${m.time}</span>
         </div>
 
-        <div class="teams-row">
+        <div class="teams-header">
           <div>
-            <div>${m.home}</div>
-            <div>${m.away}</div>
+            <div class="team-line">
+              ${m.home_logo ? `<img src="${m.home_logo}" class="team-logo" alt="">` : ""}
+              <span>${m.home}</span>
+            </div>
+            <div class="team-line">
+              ${m.away_logo ? `<img src="${m.away_logo}" class="team-logo" alt="">` : ""}
+              <span>${m.away}</span>
+            </div>
           </div>
-          <div class="xg-badge">
-            xG: ${m.xg_home} - ${m.xg_away}
+          <div class="xg-box">
+            <span>Gol Attesi (xG)</span>
+            <strong>${m.xg_home} - ${m.xg_away}</strong>
           </div>
         </div>
 
-        <div class="prob-bar-wrapper">
+        <div>
           <div class="prob-labels">
             <span>1 (${o1.prob}%)</span>
             <span>X (${ox.prob}%)</span>
@@ -78,84 +109,84 @@ function renderMatches() {
           </div>
         </div>
 
-        <div class="odds-grid">
-          <div class="odd-cell"><span>1</span><strong>${o1.odd.toFixed(2)}</strong></div>
-          <div class="odd-cell"><span>X</span><strong>${ox.odd.toFixed(2)}</strong></div>
-          <div class="odd-cell"><span>2</span><strong>${o2.odd.toFixed(2)}</strong></div>
+        <div class="odds-row">
+          <div class="odd-pill"><span>1</span><strong>${o1.odd.toFixed(2)}</strong></div>
+          <div class="odd-pill"><span>X</span><strong>${ox.odd.toFixed(2)}</strong></div>
+          <div class="odd-pill"><span>2</span><strong>${o2.odd.toFixed(2)}</strong></div>
         </div>
 
-        <div class="ai-recommendation">
-          <span>Consiglio AI: <strong>${m.best_pick.label}</strong></span>
-          <span>Prob. <strong>${m.best_pick.prob}%</strong> (@${m.best_pick.odd.toFixed(2)})</span>
+        <div class="stats-strip">
+          <div class="stat-mini">
+            <span>Corner Attesi</span>
+            <strong>${m.stats.corners_total}</strong>
+            <small>${m.stats.corners_home} - ${m.stats.corners_away}</small>
+          </div>
+          <div class="stat-mini">
+            <span>Cartellini Attesi</span>
+            <strong>${m.stats.cards_total}</strong>
+            <small>${m.stats.cards_home} - ${m.stats.cards_away}</small>
+          </div>
+          <div class="stat-mini">
+            <span>Falli Attesi</span>
+            <strong>${m.stats.fouls_total}</strong>
+            <small>${m.stats.fouls_home} - ${m.stats.fouls_away}</small>
+          </div>
+        </div>
+
+        ${scorersHtml}
+
+        <div class="ai-pick">
+          <span>Top Pick AI: <strong>${m.best_pick.label}</strong></span>
+          <span><strong>${m.best_pick.prob}%</strong> (@${m.best_pick.odd.toFixed(2)})</span>
         </div>
       </article>
     `;
   }).join("");
 }
 
-/**
- * ALGORITMO DI OTTIMIZZAZIONE COMBINATORIA (Branch & Bound)
- * Trova K partite diverse il cui prodotto delle quote è vicino a targetOdds,
- * massimizzando il prodotto delle probabilità stimate dal modello.
- */
 function generateOptimalAccumulator(targetOdds, k, marketFilter) {
   const pool = getFilteredMatches().map(m => {
-    let validOutcomes = m.outcomes;
-    if (marketFilter === "1x2") {
-      validOutcomes = m.outcomes.filter(o => ["1", "X", "2"].includes(o.market));
-    } else if (marketFilter === "goals") {
-      validOutcomes = m.outcomes.filter(o => ["Over 2.5", "Gol"].includes(o.market));
-    }
-    // Ordina gli esiti della partita per probabilità decrescente
-    validOutcomes = [...validOutcomes].sort((a, b) => b.prob - a.prob);
-    return { match: m, outcomes: validOutcomes };
+    let valid = m.outcomes;
+    if (marketFilter === "1x2") valid = m.outcomes.filter(o => o.cat === "1x2");
+    else if (marketFilter === "dc") valid = m.outcomes.filter(o => o.cat === "dc");
+    else if (marketFilter === "goals") valid = m.outcomes.filter(o => o.cat === "goals");
+    else if (marketFilter === "stats") valid = m.outcomes.filter(o => o.cat === "corners" || o.cat === "cards");
+
+    valid = [...valid].sort((a, b) => b.prob - a.prob);
+    return { match: m, outcomes: valid };
   }).filter(item => item.outcomes.length > 0);
 
-  if (pool.length < k) {
-    return null;
-  }
+  if (pool.length < k) return null;
 
-  // Ordina il pool per probabilità massima disponibile per velocizzare la ricerca
   pool.sort((a, b) => b.outcomes[0].prob - a.outcomes[0].prob);
-  const topPool = pool.slice(0, 22); // Limita alle top 22 partite per prestazioni istantanee
+  const topPool = pool.slice(0, 26);
 
   let bestCombo = null;
   let bestScore = -Infinity;
+  const minTarget = targetOdds * 0.80;
+  const maxTarget = targetOdds * 1.20;
 
-  // Tolleranza del 18% intorno alla quota target
-  const minTarget = targetOdds * 0.82;
-  const maxTarget = targetOdds * 1.18;
-
-  function backtrack(startIdx, currentCombo, currentOdd, currentProb) {
-    if (currentCombo.length === k) {
-      if (currentOdd >= minTarget && currentOdd <= maxTarget) {
-        // Penalizza leggermente lo scostamento dalla quota esatta, premia la probabilità
-        const distancePenalty = Math.abs(currentOdd - targetOdds) / targetOdds;
-        const score = currentProb * (1 - distancePenalty * 0.35);
+  function backtrack(idx, combo, odd, prob) {
+    if (combo.length === k) {
+      if (odd >= minTarget && odd <= maxTarget) {
+        const penalty = Math.abs(odd - targetOdds) / targetOdds;
+        const score = prob * (1 - penalty * 0.35);
         if (score > bestScore) {
           bestScore = score;
-          bestCombo = {
-            picks: [...currentCombo],
-            totalOdd: currentOdd,
-            totalProb: currentProb
-          };
+          bestCombo = { picks: [...combo], totalOdd: odd, totalProb: prob };
         }
       }
       return;
     }
+    if (odd > maxTarget) return;
 
-    // Potatura (Pruning): se la quota attuale supera già il massimo consentito
-    if (currentOdd > maxTarget) return;
-
-    for (let i = startIdx; i <= topPool.length - (k - currentCombo.length); i++) {
-      const item = topPool[i];
-      for (const outcome of item.outcomes) {
-        const nextOdd = currentOdd * outcome.odd;
+    for (let i = idx; i <= topPool.length - (k - combo.length); i++) {
+      for (const out of topPool[i].outcomes) {
+        const nextOdd = odd * out.odd;
         if (nextOdd > maxTarget) continue;
-
-        currentCombo.push({ match: item.match, outcome });
-        backtrack(i + 1, currentCombo, nextOdd, currentProb * (outcome.prob / 100));
-        currentCombo.pop();
+        combo.push({ match: topPool[i].match, outcome: out });
+        backtrack(i + 1, combo, nextOdd, prob * (out.prob / 100));
+        combo.pop();
       }
     }
   }
@@ -164,45 +195,32 @@ function generateOptimalAccumulator(targetOdds, k, marketFilter) {
   return bestCombo;
 }
 
-// Event Listeners
 document.getElementById("acca-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const targetOdds = parseFloat(document.getElementById("target-odds").value);
   const k = parseInt(document.getElementById("num-matches").value, 10);
   const marketFilter = document.getElementById("market-filter").value;
-  const resultBox = document.getElementById("acca-result");
+  const box = document.getElementById("acca-result");
 
   const combo = generateOptimalAccumulator(targetOdds, k, marketFilter);
-  resultBox.classList.remove("hidden");
+  box.classList.remove("hidden");
 
   if (!combo) {
-    resultBox.innerHTML = `
-      <p style="color: var(--amber);">
-        Nessuna combinazione trovata vicina a quota <strong>${targetOdds.toFixed(2)}</strong> con <strong>${k}</strong> partite. Prova ad aumentare/diminuire la quota target o a cambiare il numero di eventi.
-      </p>`;
+    box.innerHTML = `<p style="color: var(--amber);">Nessuna combinazione trovata vicino a quota <strong>${targetOdds.toFixed(2)}</strong> con <strong>${k}</strong> partite. Prova a cambiare quota, mercati o numero di eventi.</p>`;
     return;
   }
 
-  const combinedProbPct = (combo.totalProb * 100).toFixed(1);
-
-  resultBox.innerHTML = `
+  box.innerHTML = `
     <div class="acca-summary">
       <div>
-        <strong>Multipla Ottimale Generata (${k} Eventi)</strong>
-        <p style="font-size: 0.85rem; color: var(--text-secondary);">Selezionata tra migliaia di combinazioni possibili</p>
+        <strong>Multipla Ottimale AI (${k} Eventi)</strong>
+        <p style="font-size: 0.82rem; color: var(--text-secondary);">Combinazione con la massima probabilità matematica per il target scelto</p>
       </div>
       <div class="acca-metrics">
-        <div class="metric">
-          <span>Quota Totale</span>
-          <strong>${combo.totalOdd.toFixed(2)}</strong>
-        </div>
-        <div class="metric">
-          <span>Probabilità AI</span>
-          <strong>${combinedProbPct}%</strong>
-        </div>
+        <div class="metric"><span>Quota Totale</span><strong>${combo.totalOdd.toFixed(2)}</strong></div>
+        <div class="metric"><span>Probabilità AI</span><strong>${(combo.totalProb * 100).toFixed(1)}%</strong></div>
       </div>
     </div>
-
     <div class="acca-list">
       ${combo.picks.map(p => `
         <div class="acca-item">
@@ -230,6 +248,11 @@ document.getElementById("league-tabs").addEventListener("click", (e) => {
 
 document.getElementById("date-select").addEventListener("change", (e) => {
   selectedDateFilter = e.target.value;
+  renderMatches();
+});
+
+document.getElementById("team-search").addEventListener("input", (e) => {
+  searchQuery = e.target.value.trim().toLowerCase();
   renderMatches();
 });
 
