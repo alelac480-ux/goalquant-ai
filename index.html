@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoalQuant AI — Pronostici & Generatore Multiple</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="logo-badge">AI</span>
+        <div>
+          <h1>GoalQuant <span>Europe</span></h1>
+          <p class="subtitle">Analisi Statistica Poisson & Ottimizzatore Quote</p>
+        </div>
+      </div>
+      <div class="update-pill" id="last-updated">Caricamento dati...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- GENERATORE MULTIPLA A QUOTA TARGET -->
+    <section class="generator-card">
+      <div class="generator-header">
+        <h2>Generatore Multipla a Quota Target</h2>
+        <p>Inserisci la quota desiderata e il numero di eventi: l'algoritmo troverà la combinazione con la <strong>più alta probabilità matematica</strong>.</p>
+      </div>
+
+      <form id="acca-form" class="generator-controls">
+        <div class="input-group">
+          <label for="target-odds">Quota Target Desiderata</label>
+          <input type="number" id="target-odds" step="0.1" min="1.3" max="100" value="4.0" required />
+        </div>
+
+        <div class="input-group">
+          <label for="num-matches">Numero di Partite</label>
+          <select id="num-matches">
+            <option value="2">2 Partite (Raddoppio)</option>
+            <option value="3" selected>3 Partite</option>
+            <option value="4">4 Partite</option>
+            <option value="5">5 Partite</option>
+            <option value="6">6 Partite</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="market-filter">Mercati Consentiti</label>
+          <select id="market-filter">
+            <option value="all" selected>Tutti (1X2, Over 2.5, Gol)</option>
+            <option value="1x2">Solo Esito Finale (1X2)</option>
+            <option value="goals">Solo Gol (Over 2.5 / Gol)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Calcola Schedina Ottimale</button>
+      </form>
+
+      <!-- Risultato Schedina Generata -->
+      <div id="acca-result" class="acca-result hidden"></div>
+    </section>
+
+    <!-- FILTRI PARTITE -->
+    <section class="filters-bar">
+      <div class="league-tabs" id="league-tabs">
+        <button class="tab active" data-league="ALL">Tutti i Campionati</button>
+        <button class="tab" data-league="Serie A">Serie A</button>
+        <button class="tab" data-league="Premier League">Premier League</button>
+        <button class="tab" data-league="La Liga">La Liga</button>
+        <button class="tab" data-league="Bundesliga">Bundesliga</button>
+        <button class="tab" data-league="Ligue 1">Ligue 1</button>
+      </div>
+
+      <div class="date-filter">
+        <select id="date-select">
+          <option value="ALL">Prossimi 7 Giorni</option>
+          <option value="TODAY">Solo Oggi</option>
+          <option value="TOMORROW">Domani</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- GRIGLIA PARTITE -->
+    <section id="matches-grid" class="matches-grid">
+      <!-- Popolato dinamicamente da app.js -->
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Disclaimer:</strong> Le probabilità e gli xG sono calcolati tramite modelli statistici (Distribuzione di Poisson) a scopo puramente informativo e analitico. Il calcio è soggetto a varianza imprevedibile. Gioca responsabilmente (18+).</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
