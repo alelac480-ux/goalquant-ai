@@ -80,6 +80,13 @@ body {
 
 .generator-header h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
 .generator-header p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 18px; }
+.generator-header code {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--accent);
+}
 
 .generator-controls {
   display: grid;
@@ -124,405 +131,116 @@ input:focus, select:focus { border-color: var(--accent); }
 
 .btn-primary:hover { background: var(--accent-hover); color: #fff; }
 
-/* Risultato Schedina */
+/* Risultati Top 3 */
 .acca-result { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
 .acca-result.hidden { display: none; }
 
-.acca-summary {
-  display: flex;
-  flex-wrap: wrap;
+.top3-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 16px;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--accent-soft);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  padding: 14px 18px;
-  border-radius: 12px;
-  margin-bottom: 14px;
 }
 
-.acca-metrics { display: flex; gap: 24px; }
-.metric span { display: block; font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; }
-.metric strong { font-size: 1.35rem; color: var(--accent); }
-
-.acca-list { display: grid; gap: 8px; }
-.acca-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.alt-card {
   background: var(--bg-input);
   border: 1px solid var(--border);
-  padding: 11px 14px;
-  border-radius: 10px;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.acca-item-info strong { display: block; font-size: 0.92rem; }
-.acca-item-info span { font-size: 0.78rem; color: var(--text-secondary); }
-.acca-item-badge { display: flex; align-items: center; gap: 10px; }
-
-.pick-pill {
-  background: rgba(59, 130, 246, 0.18);
-  color: #60a5fa;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.82rem;
-}
-
-.odd-box {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 8px;
-  color: var(--amber);
-}
-
-/* Filtri */
-.filters-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  margin: 26px 0 18px;
-  flex-wrap: wrap;
-}
-
-.league-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.tab {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.tab:hover { color: var(--text-primary); border-color: #374151; }
-.tab.active { background: var(--text-primary); color: var(--bg-main); border-color: var(--text-primary); }
-
-.right-filters { display: flex; gap: 10px; flex-wrap: wrap; }
-
-/* Card Partita */
-.matches-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 18px;
-  margin-bottom: 48px;
-}
-
-.match-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px;
+  border-radius: 12px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.match-meta {
+.alt-card.rank-1 {
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2);
+}
+
+.alt-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.76rem;
-  color: var(--text-secondary);
+  gap: 8px;
 }
 
-.league-tag {
-  color: var(--accent);
-  font-weight: 700;
+.rank-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
   text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.16);
+  color: #60a5fa;
 }
 
-.league-tag.ucl { color: #60a5fa; }
-
-.teams-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+.alt-card.rank-1 .rank-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
-.team-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 1rem;
-  margin-bottom: 4px;
-}
-
-.team-logo { width: 20px; height: 20px; object-fit: contain; }
-
-.xg-box {
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  padding: 6px 10px;
-  border-radius: 8px;
-  text-align: right;
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-}
-.xg-box strong { display: block; color: var(--text-primary); font-size: 0.9rem; }
-
-/* Barra Probabilità */
-.prob-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 4px; }
-.prob-bar { display: flex; height: 7px; border-radius: 999px; overflow: hidden; gap: 2px; }
-.bar-1 { background: var(--accent); }
-.bar-x { background: #64748b; }
-.bar-2 { background: var(--blue); }
-
-/* Quote Principali */
-.odds-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.odd-pill {
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 7px;
-  text-align: center;
-}
-.odd-pill span { display: block; font-size: 0.7rem; color: var(--text-secondary); }
-.odd-pill strong { font-size: 0.9rem; }
-
-/* Statistiche Corner / Cartellini / Falli */
-.stats-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px;
-  text-align: center;
-}
-.stat-mini span { display: block; font-size: 0.7rem; color: var(--text-secondary); }
-.stat-mini strong { font-size: 0.92rem; color: var(--amber); }
-.stat-mini small { display: block; font-size: 0.68rem; color: var(--text-secondary); }
-
-/* Marcatori */
-.scorers-box {
-  background: rgba(139, 92, 246, 0.08);
-  border: 1px solid rgba(139, 92, 246, 0.25);
-  border-radius: 10px;
-  padding: 9px 12px;
-}
-.scorers-title {
+.match-status-badge {
   font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
-  color: #c4b5fd;
-  margin-bottom: 6px;
-}
-.scorer-list { display: grid; gap: 4px; }
-.scorer-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-}
-.scorer-row span { color: var(--text-primary); }
-.scorer-row strong { color: #c4b5fd; }
-
-/* Consiglio AI */
-.ai-pick {
-  background: var(--accent-soft);
-  border-radius: 8px;
-  padding: 9px 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.83rem;
-}
-.ai-pick strong { color: var(--accent); }
-
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 20px 0;
-  text-align: center;
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-}:root {
-  --bg-main: #090d16;
-  --bg-card: #111827;
-  --bg-input: #0b111e;
-  --border: #1f2937;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --accent: #10b981;
-  --accent-hover: #059669;
-  --accent-soft: rgba(16, 185, 129, 0.14);
-  --blue: #3b82f6;
-  --amber: #f59e0b;
-  --purple: #8b5cf6;
-  --radius: 14px;
+  padding: 3px 8px;
+  border-radius: 6px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--bg-main);
-  color: var(--text-primary);
-  line-height: 1.5;
+.match-status-badge.exact {
+  background: rgba(16, 185, 129, 0.18);
+  color: var(--accent);
 }
 
-.container { max-width: 1260px; margin: 0 auto; padding: 0 20px; }
-
-.topbar {
-  background: rgba(17, 24, 39, 0.9);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  padding: 14px 0;
+.match-status-badge.near {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--amber);
 }
 
-.topbar-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.brand { display: flex; align-items: center; gap: 12px; }
-
-.logo-badge {
-  background: linear-gradient(135deg, var(--accent), var(--blue));
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.05rem;
+.alt-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
   padding: 10px 12px;
-  border-radius: 10px;
 }
 
-.brand h1 { font-size: 1.25rem; font-weight: 800; }
-.brand h1 span { color: var(--accent); }
-.subtitle { font-size: 0.78rem; color: var(--text-secondary); }
-
-.update-pill {
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  color: var(--accent);
-  font-weight: 600;
-}
-
-/* Generatore */
-.generator-card {
-  background: linear-gradient(180deg, #151f32 0%, var(--bg-card) 100%);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin-top: 24px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-}
-
-.generator-header h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
-.generator-header p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 18px; }
-
-.generator-controls {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 14px;
-  align-items: end;
-}
-
-.input-group { display: flex; flex-direction: column; gap: 6px; }
-.input-group label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-input, select {
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  padding: 11px 14px;
-  border-radius: 10px;
-  font-size: 0.92rem;
-  font-family: inherit;
-  outline: none;
-}
-
-input:focus, select:focus { border-color: var(--accent); }
-
-.btn-primary {
-  background: var(--accent);
-  color: #042f2e;
-  font-weight: 800;
-  font-size: 0.95rem;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.btn-primary:hover { background: var(--accent-hover); color: #fff; }
-
-/* Risultato Schedina */
-.acca-result { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
-.acca-result.hidden { display: none; }
-
-.acca-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--accent-soft);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  padding: 14px 18px;
-  border-radius: 12px;
-  margin-bottom: 14px;
-}
-
-.acca-metrics { display: flex; gap: 24px; }
-.metric span { display: block; font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; }
-.metric strong { font-size: 1.35rem; color: var(--accent); }
+.metric span { display: block; font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; }
+.metric strong { font-size: 1.25rem; color: var(--accent); }
+.metric strong.odd-val { color: var(--amber); }
 
 .acca-list { display: grid; gap: 8px; }
 .acca-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--bg-input);
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  padding: 11px 14px;
-  border-radius: 10px;
-  gap: 10px;
-  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 9px;
+  gap: 8px;
 }
 
-.acca-item-info strong { display: block; font-size: 0.92rem; }
-.acca-item-info span { font-size: 0.78rem; color: var(--text-secondary); }
-.acca-item-badge { display: flex; align-items: center; gap: 10px; }
+.acca-item-info strong { display: block; font-size: 0.88rem; }
+.acca-item-info span { font-size: 0.75rem; color: var(--text-secondary); }
+.acca-item-badge { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
 .pick-pill {
   background: rgba(59, 130, 246, 0.18);
   color: #60a5fa;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 4px 8px;
   border-radius: 6px;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
 }
 
 .odd-box {
-  background: var(--bg-card);
+  background: var(--bg-input);
   border: 1px solid var(--border);
   font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 8px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 0.82rem;
   color: var(--amber);
 }
 
@@ -615,14 +333,12 @@ input:focus, select:focus { border-color: var(--accent); }
 }
 .xg-box strong { display: block; color: var(--text-primary); font-size: 0.9rem; }
 
-/* Barra Probabilità */
 .prob-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 4px; }
 .prob-bar { display: flex; height: 7px; border-radius: 999px; overflow: hidden; gap: 2px; }
 .bar-1 { background: var(--accent); }
 .bar-x { background: #64748b; }
 .bar-2 { background: var(--blue); }
 
-/* Quote Principali */
 .odds-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .odd-pill {
   background: var(--bg-input);
@@ -634,7 +350,6 @@ input:focus, select:focus { border-color: var(--accent); }
 .odd-pill span { display: block; font-size: 0.7rem; color: var(--text-secondary); }
 .odd-pill strong { font-size: 0.9rem; }
 
-/* Statistiche Corner / Cartellini / Falli */
 .stats-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -649,7 +364,6 @@ input:focus, select:focus { border-color: var(--accent); }
 .stat-mini strong { font-size: 0.92rem; color: var(--amber); }
 .stat-mini small { display: block; font-size: 0.68rem; color: var(--text-secondary); }
 
-/* Marcatori */
 .scorers-box {
   background: rgba(139, 92, 246, 0.08);
   border: 1px solid rgba(139, 92, 246, 0.25);
@@ -672,7 +386,6 @@ input:focus, select:focus { border-color: var(--accent); }
 .scorer-row span { color: var(--text-primary); }
 .scorer-row strong { color: #c4b5fd; }
 
-/* Consiglio AI */
 .ai-pick {
   background: var(--accent-soft);
   border-radius: 8px;
