@@ -1,0 +1,35 @@
+name: Aggiorna Pronostici Calcio AI
+
+on:
+  schedule:
+    - cron: '0 4 * * *' # Ogni giorno alle 04:00 UTC
+  workflow_dispatch:   # Permette l'avvio manuale con un clic su GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  build-predictions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installa dipendenze
+        run: pip install pandas requests
+
+      - name: Esegui modello statistico
+        run: python scripts/predict.py
+
+      - name: Salva e pubblica predictions.json
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/predictions.json
+          git commit -m "Aggiornamento pronostici AI giornalieri" || exit 0
+          git push
