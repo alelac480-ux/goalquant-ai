@@ -7,7 +7,8 @@ import pandas as pd
 import requests
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept": "application/json"
 }
 
 LEAGUES = [
@@ -20,7 +21,7 @@ LEAGUES = [
     {"name": "Ligue 1", "espn": "fra.1", "fd": "F1"},
 ]
 
-SEASONS_FD = ["2627", "2526"]
+SEASONS_FD = ["2627", "2526", "2425"]
 
 def poisson_prob(lmbda, k):
     if lmbda <= 0:
@@ -28,7 +29,6 @@ def poisson_prob(lmbda, k):
     return (lmbda ** k) * math.exp(-lmbda) / math.factorial(k)
 
 def prob_over(lmbda, line):
-    """Calcola P(X > line) usando Poisson (es. line=2.5 -> P(X >= 3))."""
     threshold = int(math.floor(line))
     cum_prob = sum(poisson_prob(lmbda, k) for k in range(threshold + 1))
     return max(0.02, min(0.98, 1.0 - cum_prob))
@@ -42,7 +42,6 @@ def clean_name(name):
     return re.sub(r"\s+", " ", name).strip()
 
 def load_historical_data(fd_code):
-    """Scarica i CSV con gol, corner, falli e cartellini."""
     if not fd_code:
         return None
     for season in SEASONS_FD:
@@ -64,7 +63,6 @@ def find_team_rows(df, team_name, is_home=True):
     exact = df[df[col].str.lower() == cleaned]
     if len(exact) >= 2:
         return exact
-    # Ricerca parziale (es. "Inter" in "Internazionale")
     words = [w for w in cleaned.split() if len(w) >= 4]
     for w in words:
         partial = df[df[col].str.lower().str.contains(re.escape(w), na=False)]
@@ -73,8 +71,9 @@ def find_team_rows(df, team_name, is_home=True):
     return pd.DataFrame()
 
 def get_team_scorers(league_slug, team_id, team_name, expected_team_goals):
-    """Recupera i migliori marcatori reali della squadra da ESPN."""
     scorers = []
+    if not team_id:
+        return scorers
     try:
         url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league_slug}/teams/{team_id}/leaders"
         res = requests.get(url, headers=HEADERS, timeout=8)
@@ -87,33 +86,28 @@ def get_team_scorers(league_slug, team_id, team_name, expected_team_goals):
                         p_name = athlete.get("displayName") or athlete.get("shortName")
                         goals_val = float(leader.get("value", 1))
                         if p_name:
-                            # Quota gol giocatore stimata sulla quota gol della squadra
                             share = min(0.42, max(0.12, goals_val / 28.0))
                             p_lambda = expected_team_goals * share
                             prob_score = round((1 - math.exp(-p_lambda)) * 100, 1)
+                            prob_clamped = max(12.0, min(68.0, prob_score))
                             scorers.append({
                                 "player": p_name,
                                 "team": team_name,
                                 "season_goals": int(goals_val),
-                                "prob": max(12.0, min(68.0, prob_score)),
-                                "odd": fair_odd(max(0.12, min(0.68, prob_score / 100.0)))
+                                "prob": prob_clamped,
+                                "odd": fair_odd(prob_clamped / 100.0)
                             })
                     break
     except Exception:
         pass
     return scorers
 
-def compute_predictions(df, home_name, away_name, home_form_avg=1.45, away_form_avg=1.15):
-    # Medie base europee (usate anche per Champions/Europa League)
+def compute_predictions(df, home_name, away_name):
     avg_hg, avg_ag = 1.52, 1.22
-    avg_hc, avg_ac = 5.3, 4.4
-    avg_hf, avg_af = 11.8, 12.2
-    avg_hy, avg_ay = 2.0, 2.2
-
-    xg_h, xg_a = home_form_avg, away_form_avg
-    exp_hc, exp_ac = avg_hc, avg_ac
-    exp_hf, exp_af = avg_hf, avg_af
-    exp_hy, exp_ay = avg_hy, avg_ay
+    exp_hc, exp_ac = 5.3, 4.4
+    exp_hf, exp_af = 11.8, 12.2
+    exp_hy, exp_ay = 2.0, 2.2
+    xg_h, xg_a = 1.48, 1.18
 
     if df is not None and len(df) >= 10:
         avg_hg = df["FTHG"].mean()
@@ -142,8 +136,7 @@ def compute_predictions(df, home_name, away_name, home_form_avg=1.45, away_form_
     xg_h = max(0.35, min(3.8, xg_h))
     xg_a = max(0.25, min(3.4, xg_a))
 
-    # Matrice Poisson Gol
-    p1 = px = p2 = p_ov15 = p_ov25 = p_ov35 = p_btts = 0.0
+    p1 = px = p2 = p_ov15 = p_ov25 = p_btts = 0.0
     for i in range(9):
         for j in range(9):
             p = poisson_prob(xg_h, i) * poisson_prob(xg_a, j)
@@ -157,15 +150,12 @@ def compute_predictions(df, home_name, away_name, home_form_avg=1.45, away_form_
                 p_ov15 += p
             if (i + j) >= 3:
                 p_ov25 += p
-            if (i + j) >= 4:
-                p_ov35 += p
             if i >= 1 and j >= 1:
                 p_btts += p
 
     tot = p1 + px + p2
     p1, px, p2 = p1 / tot, px / tot, p2 / tot
 
-    # Corner, Cartellini e Falli totali attesi
     tot_corners = round(exp_hc + exp_ac, 1)
     tot_cards = round(exp_hy + exp_ay, 1)
     tot_fouls = round(exp_hf + exp_af, 1)
@@ -192,7 +182,6 @@ def compute_predictions(df, home_name, away_name, home_form_avg=1.45, away_form_
         {"market": "Over 4.5 Cartellini", "cat": "cards", "label": "Over 4.5 Cartellini", "prob": round(p_ov45_y * 100, 1), "odd": fair_odd(p_ov45_y)},
     ]
 
-    # Miglior giocata bilanciata (probabilità >= 56% e quota >= 1.30)
     value_picks = [o for o in outcomes if o["prob"] >= 56.0 and o["odd"] >= 1.30]
     best_pick = max(value_picks, key=lambda x: x["prob"]) if value_picks else max(outcomes, key=lambda x: x["prob"])
 
@@ -214,12 +203,32 @@ def compute_predictions(df, home_name, away_name, home_form_avg=1.45, away_form_
         "best_pick": best_pick
     }
 
+def fetch_espn_events_for_league(slug):
+    """Interroga ESPN sia sul turno corrente che giorno per giorno per i prossimi 7 giorni."""
+    events_map = {}
+    now_utc = datetime.now(timezone.utc)
+    urls = [f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"]
+    for offset in range(0, 8):
+        day_str = (now_utc + timedelta(days=offset)).strftime("%Y%m%d")
+        urls.append(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day_str}")
+
+    for url in urls:
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=12)
+            if resp.status_code == 200:
+                for ev in resp.json().get("events", []):
+                    ev_id = ev.get("id")
+                    if ev_id and ev_id not in events_map:
+                        events_map[ev_id] = ev
+        except Exception as e:
+            print(f"  Errore richiesta {url}: {e}")
+    return list(events_map.values())
+
 def main():
     now_utc = datetime.now(timezone.utc)
-    start_str = now_utc.strftime("%Y%m%d")
-    end_str = (now_utc + timedelta(days=7)).strftime("%Y%m%d")
+    today_date = (now_utc + timedelta(hours=1)).date()
+    max_date = today_date + timedelta(days=7)
 
-    # Carica tutti i CSV storici per incrociare anche le squadre di Champions/Europa League
     league_dfs = {}
     all_dfs = []
     for lg in LEAGUES:
@@ -231,73 +240,66 @@ def main():
 
     combined_euro_df = pd.concat(all_dfs, ignore_index=True) if all_dfs else None
     all_matches = []
+    seen_keys = set()
 
     for lg in LEAGUES:
         print(f"Scaricamento palinsesto: {lg['name']}...")
-        espn_url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg['espn']}/scoreboard?dates={start_str}-{end_str}"
-        try:
-            resp = requests.get(espn_url, headers=HEADERS, timeout=15)
-            if resp.status_code != 200:
-                print(f"  Status {resp.status_code} per {lg['name']}")
+        events = fetch_espn_events_for_league(lg["espn"])
+        print(f"  Eventi grezzi trovati per {lg['name']}: {len(events)}")
+        df_to_use = league_dfs.get(lg["name"], combined_euro_df)
+
+        for ev in events:
+            comp = ev.get("competitions", [{}])[0]
+            competitors = comp.get("competitors", [])
+            if len(competitors) < 2:
                 continue
-            events = resp.json().get("events", [])
-            print(f"  Trovate {len(events)} partite in {lg['name']}")
 
-            df_to_use = league_dfs.get(lg["name"], combined_euro_df)
+            home_c = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
+            away_c = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
 
-            for ev in events:
-                comp = ev.get("competitions", [{}])[0]
-                competitors = comp.get("competitors", [])
-                if len(competitors) < 2:
-                    continue
+            home_team = home_c.get("team", {})
+            away_team = away_c.get("team", {})
+            home_name = home_team.get("shortDisplayName") or home_team.get("displayName", "Casa")
+            away_name = away_team.get("shortDisplayName") or away_team.get("displayName", "Ospite")
 
-                home_c = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
-                away_c = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
+            raw_date = ev.get("date", "")
+            try:
+                dt_utc = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+                dt_it = dt_utc + timedelta(hours=1)
+                match_date = dt_it.date()
+                date_str = dt_it.strftime("%Y-%m-%d")
+                time_str = dt_it.strftime("%H:%M")
+            except Exception:
+                match_date = today_date
+                date_str = today_date.strftime("%Y-%m-%d")
+                time_str = "20:45"
 
-                home_team = home_c.get("team", {})
-                away_team = away_c.get("team", {})
-                home_name = home_team.get("shortDisplayName") or home_team.get("displayName", "Casa")
-                away_name = away_team.get("shortDisplayName") or away_team.get("displayName", "Ospite")
-                home_id = home_team.get("id")
-                away_id = away_team.get("id")
+            # Filtra da oggi ai prossimi 7 giorni
+            if not (today_date <= match_date <= max_date):
+                continue
 
-                # Data e ora in fuso orario italiano (UTC+1 / CET)
-                raw_date = ev.get("date", "")
-                try:
-                    dt_utc = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
-                    dt_it = dt_utc + timedelta(hours=1)
-                    date_str = dt_it.strftime("%Y-%m-%d")
-                    time_str = dt_it.strftime("%H:%M")
-                except Exception:
-                    date_str = now_utc.strftime("%Y-%m-%d")
-                    time_str = "20:45"
+            unique_key = f"{lg['name']}_{date_str}_{home_name}_{away_name}"
+            if unique_key in seen_keys:
+                continue
+            seen_keys.add(unique_key)
 
-                status_state = ev.get("status", {}).get("type", {}).get("state", "pre")
-                status_detail = ev.get("status", {}).get("type", {}).get("shortDetail", "")
+            pred = compute_predictions(df_to_use, home_name, away_name)
+            scorers_h = get_team_scorers(lg["espn"], home_team.get("id"), home_name, pred["xg_home"])
+            scorers_a = get_team_scorers(lg["espn"], away_team.get("id"), away_name, pred["xg_away"])
+            top_scorers = sorted(scorers_h + scorers_a, key=lambda x: x["prob"], reverse=True)[:4]
 
-                pred = compute_predictions(df_to_use, home_name, away_name)
-
-                # Marcatori reali da ESPN
-                scorers_h = get_team_scorers(lg["espn"], home_id, home_name, pred["xg_home"]) if home_id else []
-                scorers_a = get_team_scorers(lg["espn"], away_id, away_name, pred["xg_away"]) if away_id else []
-                top_scorers = sorted(scorers_h + scorers_a, key=lambda x: x["prob"], reverse=True)[:4]
-
-                all_matches.append({
-                    "id": ev.get("id", f"{lg['espn']}_{date_str}_{home_name}"),
-                    "league": lg["name"],
-                    "date": date_str,
-                    "time": time_str,
-                    "status": status_state,
-                    "status_text": status_detail,
-                    "home": home_name,
-                    "away": away_name,
-                    "home_logo": home_team.get("logo", ""),
-                    "away_logo": away_team.get("logo", ""),
-                    "scorers": top_scorers,
-                    **pred
-                })
-        except Exception as e:
-            print(f"Errore su {lg['name']}: {e}")
+            all_matches.append({
+                "id": ev.get("id", unique_key),
+                "league": lg["name"],
+                "date": date_str,
+                "time": time_str,
+                "home": home_name,
+                "away": away_name,
+                "home_logo": home_team.get("logo", ""),
+                "away_logo": away_team.get("logo", ""),
+                "scorers": top_scorers,
+                **pred
+            })
 
     os.makedirs("data", exist_ok=True)
     output = {
