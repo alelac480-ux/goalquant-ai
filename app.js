@@ -6,19 +6,19 @@ let searchQuery = "";
 async function loadPredictions() {
   try {
     const res = await fetch("data/predictions.json?t=" + Date.now());
-    if (!res.ok) throw new Error("JSON non ancora generato");
+    if (!res.ok) throw new Error("JSON non trovato");
     const data = await res.json();
     allMatches = data.matches || [];
     document.getElementById("last-updated").textContent =
       `Aggiornato: ${data.updated_at} (${allMatches.length} match)`;
     renderMatches();
   } catch (err) {
-    document.getElementById("last-updated").textContent = "In attesa prima sincronizzazione...";
+    document.getElementById("last-updated").textContent = "In attesa sincronizzazione...";
     document.getElementById("matches-grid").innerHTML = `
       <div style="grid-column: 1/-1; text-align: center; padding: 40px; background: var(--bg-card); border-radius: 14px; border: 1px solid var(--border);">
         <h3 style="margin-bottom: 8px;">Generazione palinsesto in corso</h3>
         <p style="color: var(--text-secondary); font-size: 0.9rem;">
-          Se hai appena caricato i file su GitHub, vai nella scheda <strong>Actions</strong> e attendi 30 secondi che la spunta diventi verde, poi ricarica questa pagina.
+          Attendi che l'Action su GitHub completi l'esecuzione (circa 30 secondi), poi ricarica la pagina.
         </p>
       </div>`;
   }
@@ -158,6 +158,32 @@ function generateOptimalAccumulator(targetOdds, k, marketFilter) {
 
   if (pool.length < k) return null;
 
+  // Gestione dedicata e istantanea per la Singola (k === 1)
+  if (k === 1) {
+    let bestSingle = null;
+    let bestSingleScore = -Infinity;
+    const minT = targetOdds * 0.78;
+    const maxT = targetOdds * 1.25;
+
+    for (const item of pool) {
+      for (const out of item.outcomes) {
+        if (out.odd >= minT && out.odd <= maxT) {
+          const penalty = Math.abs(out.odd - targetOdds) / targetOdds;
+          const score = (out.prob / 100) * (1 - penalty * 0.45);
+          if (score > bestSingleScore) {
+            bestSingleScore = score;
+            bestSingle = {
+              picks: [{ match: item.match, outcome: out }],
+              totalOdd: out.odd,
+              totalProb: out.prob / 100
+            };
+          }
+        }
+      }
+    }
+    return bestSingle;
+  }
+
   pool.sort((a, b) => b.outcomes[0].prob - a.outcomes[0].prob);
   const topPool = pool.slice(0, 26);
 
@@ -206,15 +232,17 @@ document.getElementById("acca-form").addEventListener("submit", (e) => {
   box.classList.remove("hidden");
 
   if (!combo) {
-    box.innerHTML = `<p style="color: var(--amber);">Nessuna combinazione trovata vicino a quota <strong>${targetOdds.toFixed(2)}</strong> con <strong>${k}</strong> partite. Prova a cambiare quota, mercati o numero di eventi.</p>`;
+    box.innerHTML = `<p style="color: var(--amber);">Nessuna combinazione trovata vicino a quota <strong>${targetOdds.toFixed(2)}</strong> con <strong>${k}</strong> ${k === 1 ? 'partita' : 'partite'}. Prova a variare leggermente la quota o i mercati.</p>`;
     return;
   }
+
+  const labelTitle = k === 1 ? "Singola Ottimale AI (1 Evento)" : `Multipla Ottimale AI (${k} Eventi)`;
 
   box.innerHTML = `
     <div class="acca-summary">
       <div>
-        <strong>Multipla Ottimale AI (${k} Eventi)</strong>
-        <p style="font-size: 0.82rem; color: var(--text-secondary);">Combinazione con la massima probabilità matematica per il target scelto</p>
+        <strong>${labelTitle}</strong>
+        <p style="font-size: 0.82rem; color: var(--text-secondary);">Selezionata con la massima probabilità matematica per il target scelto</p>
       </div>
       <div class="acca-metrics">
         <div class="metric"><span>Quota Totale</span><strong>${combo.totalOdd.toFixed(2)}</strong></div>
