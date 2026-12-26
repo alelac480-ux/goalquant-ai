@@ -1,6 +1,6 @@
 {
-  "updated_at": "25/12/2026 23:41",
-  "total_matches": 21,
+  "updated_at": "26/12/2026 06:30",
+  "total_matches": 42,
   "matches": [
     {
       "id": "401878737",
@@ -2751,6 +2751,2757 @@
         "label": "Over 1.5 Gol",
         "prob": 66.6,
         "odd": 1.43
+      }
+    },
+    {
+      "id": "401875057",
+      "league": "Serie A",
+      "date": "2027-01-02",
+      "time": "12:30",
+      "home": "Cagliari",
+      "away": "Genoa",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+      "scorers": [],
+      "xg_home": 0.48,
+      "xg_away": 0.35,
+      "stats": {
+        "corners_home": 4.2,
+        "corners_away": 5.6,
+        "corners_total": 9.8,
+        "cards_home": 1.7,
+        "cards_away": 1.6,
+        "cards_total": 3.3,
+        "fouls_home": 12.5,
+        "fouls_away": 9.4,
+        "fouls_total": 21.9
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Cagliari)",
+          "prob": 28.9,
+          "odd": 3.29
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 51.2,
+          "odd": 1.85
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Genoa)",
+          "prob": 19.9,
+          "odd": 4.78
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 80.1,
+          "odd": 1.19
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 71.1,
+          "odd": 1.34
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 48.8,
+          "odd": 1.95
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 20.2,
+          "odd": 4.7
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 5.2,
+          "odd": 18.3
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 94.8,
+          "odd": 1.01
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 11.3,
+          "odd": 8.42
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 64.4,
+          "odd": 1.47
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 51.7,
+          "odd": 1.84
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 42.0,
+          "odd": 2.26
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 23.7,
+          "odd": 4.0
+        }
+      ],
+      "best_pick": {
+        "market": "X2",
+        "cat": "dc",
+        "label": "Doppia Chance X2",
+        "prob": 71.1,
+        "odd": 1.34
+      }
+    },
+    {
+      "id": "401878728",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "13:30",
+      "home": "Brighton",
+      "away": "Man Utd",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "scorers": [],
+      "xg_home": 1.48,
+      "xg_away": 1.18,
+      "stats": {
+        "corners_home": 5.3,
+        "corners_away": 4.4,
+        "corners_total": 9.7,
+        "cards_home": 2.0,
+        "cards_away": 2.2,
+        "cards_total": 4.2,
+        "fouls_home": 11.8,
+        "fouls_away": 12.2,
+        "fouls_total": 24.0
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Brighton)",
+          "prob": 44.1,
+          "odd": 2.16
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 25.7,
+          "odd": 3.7
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Man Utd)",
+          "prob": 30.2,
+          "odd": 3.14
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 69.8,
+          "odd": 1.36
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 55.9,
+          "odd": 1.7
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 74.3,
+          "odd": 1.28
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 74.4,
+          "odd": 1.28
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 49.6,
+          "odd": 1.91
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 50.4,
+          "odd": 1.89
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 53.5,
+          "odd": 1.78
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 63.2,
+          "odd": 1.5
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 50.4,
+          "odd": 1.88
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 60.5,
+          "odd": 1.57
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 41.0,
+          "odd": 2.32
+        }
+      ],
+      "best_pick": {
+        "market": "1X",
+        "cat": "dc",
+        "label": "Doppia Chance 1X",
+        "prob": 69.8,
+        "odd": 1.36
+      }
+    },
+    {
+      "id": "401882750",
+      "league": "La Liga",
+      "date": "2027-01-02",
+      "time": "14:00",
+      "home": "Rayo",
+      "away": "Atlético",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+      "scorers": [],
+      "xg_home": 1.48,
+      "xg_away": 1.18,
+      "stats": {
+        "corners_home": 5.3,
+        "corners_away": 4.4,
+        "corners_total": 9.7,
+        "cards_home": 2.0,
+        "cards_away": 2.2,
+        "cards_total": 4.2,
+        "fouls_home": 11.8,
+        "fouls_away": 12.2,
+        "fouls_total": 24.0
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Rayo)",
+          "prob": 44.1,
+          "odd": 2.16
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 25.7,
+          "odd": 3.7
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Atlético)",
+          "prob": 30.2,
+          "odd": 3.14
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 69.8,
+          "odd": 1.36
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 55.9,
+          "odd": 1.7
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 74.3,
+          "odd": 1.28
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 74.4,
+          "odd": 1.28
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 49.6,
+          "odd": 1.91
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 50.4,
+          "odd": 1.89
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 53.5,
+          "odd": 1.78
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 63.2,
+          "odd": 1.5
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 50.4,
+          "odd": 1.88
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 60.5,
+          "odd": 1.57
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 41.0,
+          "odd": 2.32
+        }
+      ],
+      "best_pick": {
+        "market": "1X",
+        "cat": "dc",
+        "label": "Doppia Chance 1X",
+        "prob": 69.8,
+        "odd": 1.36
+      }
+    },
+    {
+      "id": "401875014",
+      "league": "Serie A",
+      "date": "2027-01-02",
+      "time": "15:00",
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+      "scorers": [],
+      "xg_home": 0.72,
+      "xg_away": 3.4,
+      "stats": {
+        "corners_home": 5.6,
+        "corners_away": 5.2,
+        "corners_total": 10.9,
+        "cards_home": 2.4,
+        "cards_away": 1.5,
+        "cards_total": 3.9,
+        "fouls_home": 12.5,
+        "fouls_away": 12.1,
+        "fouls_total": 24.6
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Fiorentina)",
+          "prob": 4.5,
+          "odd": 19.0
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 8.9,
+          "odd": 10.66
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Lazio)",
+          "prob": 86.6,
+          "odd": 1.1
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 13.4,
+          "odd": 7.09
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 95.5,
+          "odd": 1.01
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 91.1,
+          "odd": 1.04
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 90.9,
+          "odd": 1.05
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 77.1,
+          "odd": 1.23
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 22.9,
+          "odd": 4.15
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 49.4,
+          "odd": 1.92
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 75.9,
+          "odd": 1.25
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 64.9,
+          "odd": 1.46
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 54.7,
+          "odd": 1.74
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 35.2,
+          "odd": 2.7
+        }
+      ],
+      "best_pick": {
+        "market": "Over 9.5 Corner",
+        "cat": "corners",
+        "label": "Over 9.5 Corner",
+        "prob": 64.9,
+        "odd": 1.46
+      }
+    },
+    {
+      "id": "401875042",
+      "league": "Serie A",
+      "date": "2027-01-02",
+      "time": "15:00",
+      "home": "Torino",
+      "away": "Venezia",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+      "scorers": [],
+      "xg_home": 1.5,
+      "xg_away": 0.48,
+      "stats": {
+        "corners_home": 4.3,
+        "corners_away": 5.0,
+        "corners_total": 9.3,
+        "cards_home": 1.2,
+        "cards_away": 1.9,
+        "cards_total": 3.1,
+        "fouls_home": 10.6,
+        "fouls_away": 10.4,
+        "fouls_total": 21.0
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Torino)",
+          "prob": 62.7,
+          "odd": 1.51
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 25.6,
+          "odd": 3.71
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Venezia)",
+          "prob": 11.6,
+          "odd": 8.16
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 88.4,
+          "odd": 1.08
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 37.3,
+          "odd": 2.55
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 74.4,
+          "odd": 1.28
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 59.0,
+          "odd": 1.61
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 31.9,
+          "odd": 2.98
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 68.1,
+          "odd": 1.39
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 29.7,
+          "odd": 3.2
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 58.3,
+          "odd": 1.63
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 45.2,
+          "odd": 2.1
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 37.5,
+          "odd": 2.53
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 20.2,
+          "odd": 4.71
+        }
+      ],
+      "best_pick": {
+        "market": "Under 2.5",
+        "cat": "goals",
+        "label": "Under 2.5 Gol",
+        "prob": 68.1,
+        "odd": 1.39
+      }
+    },
+    {
+      "id": "401879185",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "16:00",
+      "home": "Arsenal",
+      "away": "Ipswich",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "scorers": [],
+      "xg_home": 3.8,
+      "xg_away": 0.78,
+      "stats": {
+        "corners_home": 6.0,
+        "corners_away": 3.8,
+        "corners_total": 9.8,
+        "cards_home": 1.6,
+        "cards_away": 2.4,
+        "cards_total": 4.1,
+        "fouls_home": 10.0,
+        "fouls_away": 13.6,
+        "fouls_total": 23.7
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Arsenal)",
+          "prob": 88.9,
+          "odd": 1.07
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 7.3,
+          "odd": 12.98
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Ipswich)",
+          "prob": 3.7,
+          "odd": 19.0
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 96.3,
+          "odd": 1.01
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 11.1,
+          "odd": 8.59
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 92.7,
+          "odd": 1.03
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 92.7,
+          "odd": 1.03
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 81.9,
+          "odd": 1.16
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 18.1,
+          "odd": 5.25
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 52.0,
+          "odd": 1.83
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 64.4,
+          "odd": 1.47
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 51.7,
+          "odd": 1.84
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 58.6,
+          "odd": 1.62
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 39.1,
+          "odd": 2.43
+        }
+      ],
+      "best_pick": {
+        "market": "Over 8.5 Corner",
+        "cat": "corners",
+        "label": "Over 8.5 Corner",
+        "prob": 64.4,
+        "odd": 1.47
+      }
+    },
+    {
+      "id": "401879184",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "16:00",
+      "home": "Brentford",
+      "away": "C Palace",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+      "scorers": [],
+      "xg_home": 2.79,
+      "xg_away": 0.98,
+      "stats": {
+        "corners_home": 6.5,
+        "corners_away": 3.7,
+        "corners_total": 10.2,
+        "cards_home": 2.1,
+        "cards_away": 2.3,
+        "cards_total": 4.4,
+        "fouls_home": 10.2,
+        "fouls_away": 11.6,
+        "fouls_total": 21.8
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Brentford)",
+          "prob": 74.9,
+          "odd": 1.27
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 14.5,
+          "odd": 6.54
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (C Palace)",
+          "prob": 10.5,
+          "odd": 9.02
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 89.5,
+          "odd": 1.06
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 25.1,
+          "odd": 3.79
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 85.5,
+          "odd": 1.11
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 88.7,
+          "odd": 1.07
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 72.3,
+          "odd": 1.31
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 27.7,
+          "odd": 3.43
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 58.4,
+          "odd": 1.63
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 68.9,
+          "odd": 1.38
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 56.7,
+          "odd": 1.68
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 64.1,
+          "odd": 1.48
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 44.9,
+          "odd": 2.12
+        }
+      ],
+      "best_pick": {
+        "market": "Over 2.5",
+        "cat": "goals",
+        "label": "Over 2.5 Gol",
+        "prob": 72.3,
+        "odd": 1.31
+      }
+    },
+    {
+      "id": "401879181",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "16:00",
+      "home": "Liverpool",
+      "away": "Coventry",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+      "scorers": [],
+      "xg_home": 1.79,
+      "xg_away": 0.44,
+      "stats": {
+        "corners_home": 6.8,
+        "corners_away": 3.8,
+        "corners_total": 10.6,
+        "cards_home": 2.4,
+        "cards_away": 1.4,
+        "cards_total": 3.8,
+        "fouls_home": 12.4,
+        "fouls_away": 10.3,
+        "fouls_total": 22.8
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Liverpool)",
+          "prob": 70.5,
+          "odd": 1.35
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 21.0,
+          "odd": 4.51
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Coventry)",
+          "prob": 8.5,
+          "odd": 11.19
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 91.5,
+          "odd": 1.04
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 29.5,
+          "odd": 3.22
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 79.0,
+          "odd": 1.2
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 65.4,
+          "odd": 1.45
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 38.7,
+          "odd": 2.46
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 61.3,
+          "odd": 1.55
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 29.9,
+          "odd": 3.18
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 73.1,
+          "odd": 1.3
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 61.5,
+          "odd": 1.55
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 52.7,
+          "odd": 1.8
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 33.2,
+          "odd": 2.86
+        }
+      ],
+      "best_pick": {
+        "market": "Over 8.5 Corner",
+        "cat": "corners",
+        "label": "Over 8.5 Corner",
+        "prob": 73.1,
+        "odd": 1.3
+      }
+    },
+    {
+      "id": "401879179",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "16:00",
+      "home": "Nottm Forest",
+      "away": "Fulham",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "scorers": [],
+      "xg_home": 0.77,
+      "xg_away": 0.54,
+      "stats": {
+        "corners_home": 4.8,
+        "corners_away": 4.6,
+        "corners_total": 9.4,
+        "cards_home": 1.5,
+        "cards_away": 2.7,
+        "cards_total": 4.2,
+        "fouls_home": 11.7,
+        "fouls_away": 10.8,
+        "fouls_total": 22.5
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Nottm Forest)",
+          "prob": 37.4,
+          "odd": 2.54
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 39.3,
+          "odd": 2.42
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Fulham)",
+          "prob": 23.3,
+          "odd": 4.07
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 76.7,
+          "odd": 1.24
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 62.6,
+          "odd": 1.52
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 60.7,
+          "odd": 1.57
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 37.9,
+          "odd": 2.5
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 14.7,
+          "odd": 6.47
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 85.3,
+          "odd": 1.11
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 22.6,
+          "odd": 4.2
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 59.6,
+          "odd": 1.59
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 46.5,
+          "odd": 2.04
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 60.5,
+          "odd": 1.57
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 41.0,
+          "odd": 2.32
+        }
+      ],
+      "best_pick": {
+        "market": "X2",
+        "cat": "dc",
+        "label": "Doppia Chance X2",
+        "prob": 62.6,
+        "odd": 1.52
+      }
+    },
+    {
+      "id": "401879178",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "16:00",
+      "home": "Sunderland",
+      "away": "Hull",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+      "scorers": [],
+      "xg_home": 0.59,
+      "xg_away": 1.25,
+      "stats": {
+        "corners_home": 5.7,
+        "corners_away": 3.6,
+        "corners_total": 9.2,
+        "cards_home": 2.8,
+        "cards_away": 3.5,
+        "cards_total": 6.2,
+        "fouls_home": 10.6,
+        "fouls_away": 11.9,
+        "fouls_total": 22.5
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Sunderland)",
+          "prob": 17.6,
+          "odd": 5.39
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 29.9,
+          "odd": 3.17
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Hull)",
+          "prob": 52.4,
+          "odd": 1.81
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 47.6,
+          "odd": 2.0
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 82.4,
+          "odd": 1.15
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 70.1,
+          "odd": 1.36
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 55.0,
+          "odd": 1.73
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 28.1,
+          "odd": 3.38
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 71.9,
+          "odd": 1.32
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 31.9,
+          "odd": 2.98
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 57.0,
+          "odd": 1.67
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 43.9,
+          "odd": 2.16
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 86.6,
+          "odd": 1.1
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 74.1,
+          "odd": 1.28
+        }
+      ],
+      "best_pick": {
+        "market": "Under 2.5",
+        "cat": "goals",
+        "label": "Under 2.5 Gol",
+        "prob": 71.9,
+        "odd": 1.32
+      }
+    },
+    {
+      "id": "401882753",
+      "league": "La Liga",
+      "date": "2027-01-02",
+      "time": "16:15",
+      "home": "Levante",
+      "away": "Valencia",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+      "scorers": [],
+      "xg_home": 1.39,
+      "xg_away": 2.29,
+      "stats": {
+        "corners_home": 5.1,
+        "corners_away": 3.9,
+        "corners_total": 8.9,
+        "cards_home": 2.2,
+        "cards_away": 2.1,
+        "cards_total": 4.4,
+        "fouls_home": 11.5,
+        "fouls_away": 12.4,
+        "fouls_total": 23.9
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Levante)",
+          "prob": 22.5,
+          "odd": 4.22
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 19.7,
+          "odd": 4.82
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Valencia)",
+          "prob": 57.8,
+          "odd": 1.64
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 42.2,
+          "odd": 2.25
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 77.5,
+          "odd": 1.23
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 80.3,
+          "odd": 1.18
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 88.1,
+          "odd": 1.08
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 71.0,
+          "odd": 1.34
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 29.0,
+          "odd": 3.28
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 67.4,
+          "odd": 1.41
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 53.1,
+          "odd": 1.79
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 39.9,
+          "odd": 2.38
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 64.1,
+          "odd": 1.48
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 44.9,
+          "odd": 2.12
+        }
+      ],
+      "best_pick": {
+        "market": "Over 2.5",
+        "cat": "goals",
+        "label": "Over 2.5 Gol",
+        "prob": 71.0,
+        "odd": 1.34
+      }
+    },
+    {
+      "id": "401876367",
+      "league": "Ligue 1",
+      "date": "2027-01-02",
+      "time": "17:00",
+      "home": "Brest",
+      "away": "Marseille",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+      "scorers": [],
+      "xg_home": 0.99,
+      "xg_away": 1.39,
+      "stats": {
+        "corners_home": 4.4,
+        "corners_away": 4.9,
+        "corners_total": 9.3,
+        "cards_home": 2.0,
+        "cards_away": 1.2,
+        "cards_total": 3.2,
+        "fouls_home": 12.8,
+        "fouls_away": 11.8,
+        "fouls_total": 24.6
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Brest)",
+          "prob": 26.7,
+          "odd": 3.55
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 27.1,
+          "odd": 3.51
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Marseille)",
+          "prob": 46.2,
+          "odd": 2.06
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 53.8,
+          "odd": 1.77
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 73.3,
+          "odd": 1.3
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 72.9,
+          "odd": 1.3
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 68.8,
+          "odd": 1.38
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 42.6,
+          "odd": 2.23
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 57.4,
+          "odd": 1.65
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 47.2,
+          "odd": 2.01
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 58.3,
+          "odd": 1.63
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 45.2,
+          "odd": 2.1
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 39.7,
+          "odd": 2.39
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 21.9,
+          "odd": 4.33
+        }
+      ],
+      "best_pick": {
+        "market": "X2",
+        "cat": "dc",
+        "label": "Doppia Chance X2",
+        "prob": 73.3,
+        "odd": 1.3
+      }
+    },
+    {
+      "id": "401875076",
+      "league": "Serie A",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "home": "AS Roma",
+      "away": "Frosinone",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+      "scorers": [],
+      "xg_home": 3.61,
+      "xg_away": 1.18,
+      "stats": {
+        "corners_home": 6.4,
+        "corners_away": 5.5,
+        "corners_total": 11.9,
+        "cards_home": 2.2,
+        "cards_away": 2.6,
+        "cards_total": 4.8,
+        "fouls_home": 10.2,
+        "fouls_away": 12.2,
+        "fouls_total": 22.5
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (AS Roma)",
+          "prob": 81.3,
+          "odd": 1.17
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 10.6,
+          "odd": 8.93
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Frosinone)",
+          "prob": 8.1,
+          "odd": 11.71
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 91.9,
+          "odd": 1.03
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 18.7,
+          "odd": 5.07
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 89.4,
+          "odd": 1.06
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 94.0,
+          "odd": 1.01
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 84.5,
+          "odd": 1.12
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 15.5,
+          "odd": 6.12
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 66.6,
+          "odd": 1.43
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 83.8,
+          "odd": 1.13
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 74.9,
+          "odd": 1.27
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 70.6,
+          "odd": 1.35
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 52.4,
+          "odd": 1.81
+        }
+      ],
+      "best_pick": {
+        "market": "Over 3.5 Cartellini",
+        "cat": "cards",
+        "label": "Over 3.5 Cartellini",
+        "prob": 70.6,
+        "odd": 1.35
+      }
+    },
+    {
+      "id": "401878729",
+      "league": "Premier League",
+      "date": "2027-01-02",
+      "time": "18:30",
+      "home": "Bournemouth",
+      "away": "Aston Villa",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "scorers": [],
+      "xg_home": 1.05,
+      "xg_away": 1.4,
+      "stats": {
+        "corners_home": 6.2,
+        "corners_away": 3.5,
+        "corners_total": 9.7,
+        "cards_home": 2.0,
+        "cards_away": 3.0,
+        "cards_total": 5.0,
+        "fouls_home": 12.2,
+        "fouls_away": 12.1,
+        "fouls_total": 24.2
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Bournemouth)",
+          "prob": 28.3,
+          "odd": 3.35
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 26.8,
+          "odd": 3.54
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Aston Villa)",
+          "prob": 44.9,
+          "odd": 2.12
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 55.1,
+          "odd": 1.72
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 71.7,
+          "odd": 1.33
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 73.2,
+          "odd": 1.3
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 70.3,
+          "odd": 1.35
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 44.4,
+          "odd": 2.14
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 55.6,
+          "odd": 1.71
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 49.1,
+          "odd": 1.94
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 63.2,
+          "odd": 1.5
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 50.4,
+          "odd": 1.88
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 73.5,
+          "odd": 1.29
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 56.0,
+          "odd": 1.7
+        }
+      ],
+      "best_pick": {
+        "market": "12",
+        "cat": "dc",
+        "label": "Doppia Chance 12",
+        "prob": 73.2,
+        "odd": 1.3
+      }
+    },
+    {
+      "id": "401882748",
+      "league": "La Liga",
+      "date": "2027-01-02",
+      "time": "18:30",
+      "home": "Real Sociedad",
+      "away": "Osasuna",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+      "scorers": [],
+      "xg_home": 3.8,
+      "xg_away": 0.61,
+      "stats": {
+        "corners_home": 7.5,
+        "corners_away": 2.9,
+        "corners_total": 10.5,
+        "cards_home": 2.1,
+        "cards_away": 2.5,
+        "cards_total": 4.6,
+        "fouls_home": 9.7,
+        "fouls_away": 12.6,
+        "fouls_total": 22.2
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Real Sociedad)",
+          "prob": 91.1,
+          "odd": 1.04
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 6.3,
+          "odd": 15.13
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Osasuna)",
+          "prob": 2.6,
+          "odd": 19.0
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 97.4,
+          "odd": 1.01
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 8.9,
+          "odd": 10.67
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 93.7,
+          "odd": 1.01
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 91.8,
+          "odd": 1.03
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 80.1,
+          "odd": 1.19
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 19.9,
+          "odd": 4.76
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 44.1,
+          "odd": 2.15
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 72.1,
+          "odd": 1.32
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 60.3,
+          "odd": 1.58
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 67.4,
+          "odd": 1.41
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 48.7,
+          "odd": 1.95
+        }
+      ],
+      "best_pick": {
+        "market": "Over 8.5 Corner",
+        "cat": "corners",
+        "label": "Over 8.5 Corner",
+        "prob": 72.1,
+        "odd": 1.32
+      }
+    },
+    {
+      "id": "401874986",
+      "league": "Serie A",
+      "date": "2027-01-02",
+      "time": "20:45",
+      "home": "Monza",
+      "away": "Milan",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "scorers": [],
+      "xg_home": 1.05,
+      "xg_away": 1.33,
+      "stats": {
+        "corners_home": 3.5,
+        "corners_away": 4.2,
+        "corners_total": 7.6,
+        "cards_home": 2.0,
+        "cards_away": 2.5,
+        "cards_total": 4.5,
+        "fouls_home": 11.3,
+        "fouls_away": 10.2,
+        "fouls_total": 21.5
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Monza)",
+          "prob": 29.6,
+          "odd": 3.21
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 27.4,
+          "odd": 3.46
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Milan)",
+          "prob": 43.0,
+          "odd": 2.21
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 57.0,
+          "odd": 1.67
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 70.4,
+          "odd": 1.35
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 72.6,
+          "odd": 1.31
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 68.8,
+          "odd": 1.38
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 42.6,
+          "odd": 2.23
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 57.4,
+          "odd": 1.65
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 47.9,
+          "odd": 1.98
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 35.2,
+          "odd": 2.7
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 23.5,
+          "odd": 4.04
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 65.8,
+          "odd": 1.44
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 46.8,
+          "odd": 2.03
+        }
+      ],
+      "best_pick": {
+        "market": "12",
+        "cat": "dc",
+        "label": "Doppia Chance 12",
+        "prob": 72.6,
+        "odd": 1.31
+      }
+    },
+    {
+      "id": "401882754",
+      "league": "La Liga",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "home": "Espanyol",
+      "away": "Barcelona",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "scorers": [],
+      "xg_home": 1.48,
+      "xg_away": 1.18,
+      "stats": {
+        "corners_home": 5.3,
+        "corners_away": 4.4,
+        "corners_total": 9.7,
+        "cards_home": 2.0,
+        "cards_away": 2.2,
+        "cards_total": 4.2,
+        "fouls_home": 11.8,
+        "fouls_away": 12.2,
+        "fouls_total": 24.0
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Espanyol)",
+          "prob": 44.1,
+          "odd": 2.16
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 25.7,
+          "odd": 3.7
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Barcelona)",
+          "prob": 30.2,
+          "odd": 3.14
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 69.8,
+          "odd": 1.36
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 55.9,
+          "odd": 1.7
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 74.3,
+          "odd": 1.28
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 74.4,
+          "odd": 1.28
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 49.6,
+          "odd": 1.91
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 50.4,
+          "odd": 1.89
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 53.5,
+          "odd": 1.78
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 63.2,
+          "odd": 1.5
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 50.4,
+          "odd": 1.88
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 60.5,
+          "odd": 1.57
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 41.0,
+          "odd": 2.32
+        }
+      ],
+      "best_pick": {
+        "market": "1X",
+        "cat": "dc",
+        "label": "Doppia Chance 1X",
+        "prob": 69.8,
+        "odd": 1.36
+      }
+    },
+    {
+      "id": "401876363",
+      "league": "Ligue 1",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "home": "Monaco",
+      "away": "Nice",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+      "scorers": [],
+      "xg_home": 1.4,
+      "xg_away": 0.63,
+      "stats": {
+        "corners_home": 4.0,
+        "corners_away": 5.0,
+        "corners_total": 9.0,
+        "cards_home": 1.8,
+        "cards_away": 2.5,
+        "cards_total": 4.3,
+        "fouls_home": 10.9,
+        "fouls_away": 10.9,
+        "fouls_total": 21.8
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Monaco)",
+          "prob": 55.8,
+          "odd": 1.7
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 27.5,
+          "odd": 3.45
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Nice)",
+          "prob": 16.6,
+          "odd": 5.72
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 83.4,
+          "odd": 1.14
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 44.2,
+          "odd": 2.15
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 72.5,
+          "odd": 1.31
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 60.1,
+          "odd": 1.58
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 33.0,
+          "odd": 2.88
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 67.0,
+          "odd": 1.42
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 35.0,
+          "odd": 2.71
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 54.4,
+          "odd": 1.75
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 41.3,
+          "odd": 2.3
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 62.3,
+          "odd": 1.53
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 43.0,
+          "odd": 2.21
+        }
+      ],
+      "best_pick": {
+        "market": "12",
+        "cat": "dc",
+        "label": "Doppia Chance 12",
+        "prob": 72.5,
+        "odd": 1.31
+      }
+    },
+    {
+      "id": "401876364",
+      "league": "Ligue 1",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "home": "Lorient",
+      "away": "Auxerre",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+      "scorers": [],
+      "xg_home": 2.06,
+      "xg_away": 1.07,
+      "stats": {
+        "corners_home": 6.0,
+        "corners_away": 3.8,
+        "corners_total": 9.8,
+        "cards_home": 1.1,
+        "cards_away": 2.7,
+        "cards_total": 3.9,
+        "fouls_home": 10.7,
+        "fouls_away": 15.5,
+        "fouls_total": 26.2
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Lorient)",
+          "prob": 60.1,
+          "odd": 1.58
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 20.8,
+          "odd": 4.56
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Auxerre)",
+          "prob": 19.1,
+          "odd": 4.98
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 80.9,
+          "odd": 1.17
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 39.9,
+          "odd": 2.38
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 79.2,
+          "odd": 1.2
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 81.9,
+          "odd": 1.16
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 60.5,
+          "odd": 1.57
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 39.5,
+          "odd": 2.4
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 57.3,
+          "odd": 1.66
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 64.4,
+          "odd": 1.47
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 51.7,
+          "odd": 1.84
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 54.7,
+          "odd": 1.74
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 35.2,
+          "odd": 2.7
+        }
+      ],
+      "best_pick": {
+        "market": "Over 8.5 Corner",
+        "cat": "corners",
+        "label": "Over 8.5 Corner",
+        "prob": 64.4,
+        "odd": 1.47
+      }
+    },
+    {
+      "id": "401876361",
+      "league": "Ligue 1",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "home": "Toulouse",
+      "away": "Angers",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+      "scorers": [],
+      "xg_home": 1.89,
+      "xg_away": 0.89,
+      "stats": {
+        "corners_home": 5.7,
+        "corners_away": 4.8,
+        "corners_total": 10.5,
+        "cards_home": 2.4,
+        "cards_away": 1.7,
+        "cards_total": 4.1,
+        "fouls_home": 14.6,
+        "fouls_away": 11.0,
+        "fouls_total": 25.6
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Toulouse)",
+          "prob": 60.8,
+          "odd": 1.56
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 22.0,
+          "odd": 4.33
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Angers)",
+          "prob": 17.3,
+          "odd": 5.51
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 82.7,
+          "odd": 1.15
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 39.2,
+          "odd": 2.42
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 78.0,
+          "odd": 1.22
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 76.6,
+          "odd": 1.24
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 52.6,
+          "odd": 1.81
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 47.4,
+          "odd": 2.01
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 50.1,
+          "odd": 1.9
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 72.1,
+          "odd": 1.32
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 60.3,
+          "odd": 1.58
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 58.6,
+          "odd": 1.62
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 39.1,
+          "odd": 2.43
+        }
+      ],
+      "best_pick": {
+        "market": "Over 8.5 Corner",
+        "cat": "corners",
+        "label": "Over 8.5 Corner",
+        "prob": 72.1,
+        "odd": 1.32
+      }
+    },
+    {
+      "id": "401876360",
+      "league": "Ligue 1",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "home": "Troyes",
+      "away": "Rennes",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+      "scorers": [],
+      "xg_home": 2.43,
+      "xg_away": 2.5,
+      "stats": {
+        "corners_home": 5.9,
+        "corners_away": 4.2,
+        "corners_total": 10.1,
+        "cards_home": 2.1,
+        "cards_away": 2.8,
+        "cards_total": 5.0,
+        "fouls_home": 11.8,
+        "fouls_away": 14.9,
+        "fouls_total": 26.7
+      },
+      "outcomes": [
+        {
+          "market": "1",
+          "cat": "1x2",
+          "label": "1 (Troyes)",
+          "prob": 39.5,
+          "odd": 2.4
+        },
+        {
+          "market": "X",
+          "cat": "1x2",
+          "label": "X (Pareggio)",
+          "prob": 18.5,
+          "odd": 5.13
+        },
+        {
+          "market": "2",
+          "cat": "1x2",
+          "label": "2 (Rennes)",
+          "prob": 42.0,
+          "odd": 2.26
+        },
+        {
+          "market": "1X",
+          "cat": "dc",
+          "label": "Doppia Chance 1X",
+          "prob": 58.0,
+          "odd": 1.64
+        },
+        {
+          "market": "X2",
+          "cat": "dc",
+          "label": "Doppia Chance X2",
+          "prob": 60.5,
+          "odd": 1.57
+        },
+        {
+          "market": "12",
+          "cat": "dc",
+          "label": "Doppia Chance 12",
+          "prob": 81.5,
+          "odd": 1.17
+        },
+        {
+          "market": "Over 1.5",
+          "cat": "goals",
+          "label": "Over 1.5 Gol",
+          "prob": 95.5,
+          "odd": 1.01
+        },
+        {
+          "market": "Over 2.5",
+          "cat": "goals",
+          "label": "Over 2.5 Gol",
+          "prob": 86.7,
+          "odd": 1.1
+        },
+        {
+          "market": "Under 2.5",
+          "cat": "goals",
+          "label": "Under 2.5 Gol",
+          "prob": 13.3,
+          "odd": 7.16
+        },
+        {
+          "market": "Gol",
+          "cat": "goals",
+          "label": "Gol (Entrambe Segnano)",
+          "prob": 83.5,
+          "odd": 1.14
+        },
+        {
+          "market": "Over 8.5 Corner",
+          "cat": "corners",
+          "label": "Over 8.5 Corner",
+          "prob": 67.8,
+          "odd": 1.4
+        },
+        {
+          "market": "Over 9.5 Corner",
+          "cat": "corners",
+          "label": "Over 9.5 Corner",
+          "prob": 55.5,
+          "odd": 1.71
+        },
+        {
+          "market": "Over 3.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 3.5 Cartellini",
+          "prob": 73.5,
+          "odd": 1.29
+        },
+        {
+          "market": "Over 4.5 Cartellini",
+          "cat": "cards",
+          "label": "Over 4.5 Cartellini",
+          "prob": 56.0,
+          "odd": 1.7
+        }
+      ],
+      "best_pick": {
+        "market": "Over 8.5 Corner",
+        "cat": "corners",
+        "label": "Over 8.5 Corner",
+        "prob": 67.8,
+        "odd": 1.4
       }
     }
   ]
